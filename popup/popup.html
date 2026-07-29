@@ -1,0 +1,87 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Request Mock Tester</title>
+    <link rel="stylesheet" href="popup.css" />
+  </head>
+  <body>
+    <main class="app">
+      <header class="topbar">
+        <h1>Request Mock Tester</h1>
+        <label class="switch">
+          <input id="globalEnabled" type="checkbox" />
+          <span>Enabled</span>
+        </label>
+      </header>
+
+      <section class="card">
+        <h2>Add Rule</h2>
+        <form id="ruleForm">
+          <div class="grid">
+            <label>
+              Method
+              <select id="method" name="method">
+                <option value="*">Any</option>
+                <option value="GET">GET</option>
+                <option value="POST">POST</option>
+                <option value="PUT">PUT</option>
+                <option value="PATCH">PATCH</option>
+                <option value="DELETE">DELETE</option>
+              </select>
+            </label>
+
+            <label>
+              Status
+              <input id="status" name="status" type="number" min="100" max="599" value="500" required />
+            </label>
+          </div>
+
+          <label>
+            URL contains
+            <input id="urlPattern" name="urlPattern" type="text" placeholder="/api/users" required />
+          </label>
+
+          <label>
+            Delay (ms)
+            <input id="delayMs" name="delayMs" type="number" min="0" value="0" />
+          </label>
+
+          <label>
+            Response body
+            <textarea id="body" name="body" rows="5">{"error":"Mocked error"}</textarea>
+          </label>
+
+          <label>
+            Headers (one per line: key:value)
+            <textarea id="headers" name="headers" rows="3">content-type:application/json</textarea>
+          </label>
+
+          <button type="submit">Add Rule</button>
+        </form>
+      </section>
+
+      <section class="card">
+        <h2>Rules</h2>
+        <div id="rules" class="rules"></div>
+      </section>
+
+      <section class="card">
+        <div class="debug-head">
+          <h2>Debug</h2>
+          <label class="switch">
+            <input id="debugEnabled" type="checkbox" />
+            <span>Capture logs</span>
+          </label>
+        </div>
+        <div class="debug-actions">
+          <button id="clearLogs" type="button" class="secondary">Clear Logs</button>
+        </div>
+        <div id="debugLogs" class="debug-logs"></div>
+      </section>
+    </main>
+
+    <script src="popup.js"></script>
+  </body>
+</html>
